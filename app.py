@@ -13,6 +13,11 @@ def avaliar_media(media):
     elif media < 3:
         return 'Reprovação'
 
+def gravar_dados(linha):
+    with open('turma.csv', 'a') as f:
+        escritor = csv.writer(f)
+        escritor.writerow(linha)
+
 alunos = int(input('Quantos alunos deseja registrar na turma? '))
 i = 0
 
@@ -30,5 +35,4 @@ while i != alunos:
         soma_notas += notas[c]
     media = soma_notas/4
     linha = [nome, matricula, media, notas[0], notas[1], notas[2], notas[3], avaliar_media(media)]
-
-print(linha)
+    gravar_dados(linha)
