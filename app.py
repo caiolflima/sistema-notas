@@ -6,7 +6,7 @@ def validar_nota(nota):
     return nota
 
 def validar_matricula(i, matricula):
-    if i > 1:
+    try:
         with open('turma.csv', newline='') as f:
             leitor = csv.reader(f)
             for linha in leitor:
@@ -17,6 +17,8 @@ def validar_matricula(i, matricula):
                         matricula = int(input('Matricula invalida, ja existente em outro aluno: '))
                 else:
                     pass
+    except FileNotFoundError:
+        pass
     return matricula
     
 def avaliar_media(media):
