@@ -58,7 +58,7 @@ def avaliar_turma():
                 elif linha[7]=='Reprovacao':
                     cont_repro += 1
     media_turma = soma_media/cont_aluno
-    return (f'Média da turma: {media_turma}\nAprovados: {cont_apro}\nRecuperação: {cont_recu}\nReprovação: {cont_repro}\nAluno de Maior Média: {nome_m_media}')
+    return (f'Média da turma: {media_turma:.2f}\nAprovados: {cont_apro}\nRecuperação: {cont_recu}\nReprovação: {cont_repro}\nAluno de Maior Média: {nome_m_media}')
 
 alunos = int(input('Quantos alunos deseja registrar na turma? '))
 i = 0
