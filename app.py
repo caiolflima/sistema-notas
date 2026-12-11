@@ -5,6 +5,14 @@ def validar_nota(nota):
         nota = float(input(f'Nota inválida, escreva no intervalo (0-10): '))
     return nota
 
+def avaliar_media(media):
+    if media >= 7:
+        return 'Aprovação'
+    elif 7 > media >= 3:
+        return 'Recuperação'
+    elif media < 3:
+        return 'Reprovação'
+
 alunos = int(input('Quantos alunos deseja registrar na turma? '))
 i = 0
 
@@ -21,6 +29,6 @@ while i != alunos:
         notas.append(nota)
         soma_notas += notas[c]
     media = soma_notas/4
-    linha = [nome, matricula, media, notas[0], notas[1], notas[2], notas[3]]
+    linha = [nome, matricula, media, notas[0], notas[1], notas[2], notas[3], avaliar_media(media)]
 
 print(linha)
