@@ -29,7 +29,7 @@ def avaliar_media(media):
         return 'Reprovacao'
 
 def gravar_dados(linha):
-    with open('turma.csv', 'a') as f:
+    with open('turma.csv', 'a', newline='') as f:
         escritor = csv.writer(f)
         escritor.writerow(linha)
 
