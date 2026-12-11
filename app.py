@@ -5,13 +5,27 @@ def validar_nota(nota):
         nota = float(input(f'Nota inválida, escreva no intervalo (0-10): '))
     return nota
 
+def validar_matricula(i, matricula):
+    if i > 1:
+        with open('turma.csv', newline='') as f:
+            leitor = csv.reader(f)
+            for linha in leitor:
+                if linha==[]:
+                    pass
+                elif int(linha[1]) == matricula:
+                    while int(linha[1]) == matricula:
+                        matricula = int(input('Matricula invalida, ja existente em outro aluno: '))
+                else:
+                    pass
+    return matricula
+    
 def avaliar_media(media):
     if media >= 7:
-        return 'Aprovação'
+        return 'Aprovacao'
     elif 7 > media >= 3:
-        return 'Recuperação'
+        return 'Recuperacao'
     elif media < 3:
-        return 'Reprovação'
+        return 'Reprovacao'
 
 def gravar_dados(linha):
     with open('turma.csv', 'a') as f:
@@ -28,6 +42,7 @@ while i != alunos:
     soma_notas = 0
     nome = str(input('Escreva o nome do aluno: '))
     matricula = int(input('Escreva a matricula do aluno: '))
+    matricula = validar_matricula(i, matricula)
     for c in range(0,4):
         nota = float(input(f'Escreva a {(c + 1)} nota (0-10): '))
         validar_nota(nota)
