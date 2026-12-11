@@ -1,9 +1,26 @@
-nota = []
-soma_nota = 0
-nome = str(input('Escreva o nome do aluno: '))
-matricula = int(input('Escreva a matricula do aluno: '))
-for c in range(0,4):
-    nota.append(float(input(f'Escreva a {(c + 1)} nota: ')))
-    soma_nota += nota[c]
-media = soma_nota/4
-print(nome, matricula, media, nota[0], nota[1], nota[2], nota[3])
+import csv
+
+def validar_nota(nota):
+    while nota < 0 or nota > 10:
+        nota = float(input(f'Nota inválida, escreva no intervalo (0-10): '))
+    return nota
+
+alunos = int(input('Quantos alunos deseja registrar na turma? '))
+i = 0
+
+while i != alunos:
+    i += 1
+    notas = []
+    nota = 0
+    soma_notas = 0
+    nome = str(input('Escreva o nome do aluno: '))
+    matricula = int(input('Escreva a matricula do aluno: '))
+    for c in range(0,4):
+        nota = float(input(f'Escreva a {(c + 1)} nota (0-10): '))
+        validar_nota(nota)
+        notas.append(nota)
+        soma_notas += notas[c]
+    media = soma_notas/4
+    linha = [nome, matricula, media, notas[0], notas[1], notas[2], notas[3]]
+
+print(linha)
